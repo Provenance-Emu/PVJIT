@@ -32,11 +32,12 @@ public struct LibraryDocumentPicker: UIViewControllerRepresentable {
     }
 
     public func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {
+        context.coordinator.finish = finish
         controller.allowsMultipleSelection = multiple
     }
 
     public final class Coordinator: NSObject, UIDocumentPickerDelegate {
-        private let finish: ([URL]) -> Void
+        fileprivate var finish: ([URL]) -> Void
 
         fileprivate init(finish: @escaping ([URL]) -> Void) { self.finish = finish }
 
