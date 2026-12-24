@@ -39,7 +39,6 @@ let package = Package(
         .package(url: "https://github.com/SideStore/SideKit.git", revision: "ab959a54fc2217464ffabd09322ec3351e3ca456"),
 //        .package(url: "https://github.com/SideStore/SideKit.git", .upToNextMajor(from: "0.0.1")),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.6.0"),
-        .package(name: "PVSupport", path: "../PVSupport/"),
         .package(url: "https://github.com/Provenance-Emu/PVLogging.git", .upToNextMinor(from: "1.0.1")),
     ],
 
@@ -48,13 +47,13 @@ let package = Package(
         .target(
             name: "PVJIT",
             dependencies: [
-                "PVSupport",
                 .product(name: "PVLogging", package: "pvlogging"),
                 /// SideKit supports tvOS; unconditional dep satisfies Swift 6 dependency scan for `#if _USE_ALTKIT` + `import SideKit` in JITManager sources.
                 .product(name: "SideKit", package: "sidekit"),
                 "JITManager",
                 "FastmemUtil"
             ],
+            resources: [.copy("PrivacyInfo.xcprivacy")],
             // TODO: These define's are really left over from objective-c using xcode xccnfig schemes
             // this needs to be worked into CI or replaced with all runtime checks
             swiftSettings: [
@@ -69,7 +68,6 @@ let package = Package(
 //            name: "PVJITObjC",
 //            dependencies: [
 //                "SideKit",
-//                "PVSupport",
 //                "PVLogging",
 //            ],
 //            linkerSettings: [
