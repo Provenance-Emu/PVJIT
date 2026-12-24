@@ -1,5 +1,5 @@
 {
-  "originHash" : "0e480a179973b8b4303629c491dba0fe069a9a6fe117119b6fba9b6630a03ab3",
+  "originHash" : "49003f30844bc00ca6d827151eacffd15ffa39a45128afba66bb37b094b92d8b",
   "pins" : [
     {
       "identity" : "pvlogging",
@@ -15,7 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SideStore/SideKit.git",
       "state" : {
-        "revision" : "ab959a54fc2217464ffabd09322ec3351e3ca456"
+        "revision" : "7ea34a09b52c104077dea8e0b90f8dc55d43b36b",
+        "version" : "0.1.0"
       }
     },
     {
