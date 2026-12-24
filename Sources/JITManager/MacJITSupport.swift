@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import DebuggerUtils
+@_implementationOnly import DebuggerUtils
 
 /// How a Provenance process running on macOS gets JIT.
 ///

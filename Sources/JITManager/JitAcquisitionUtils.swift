@@ -9,7 +9,7 @@
 // Refer to the license.txt file included.
 
 import Foundation
-import DebuggerUtils
+@_implementationOnly import DebuggerUtils
 
 @MainActor private var hasJit = false
 @MainActor private var hasJitWithPTrace = false

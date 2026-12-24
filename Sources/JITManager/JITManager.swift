@@ -11,10 +11,10 @@
 
 import Foundation
 import PVLogging
-import DebuggerUtils
+@_implementationOnly import DebuggerUtils
 
 #if _USE_ALTKIT
-import SideKit
+@_implementationOnly import SideKit
 #endif
 
 public

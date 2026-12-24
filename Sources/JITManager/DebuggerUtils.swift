@@ -10,7 +10,7 @@
 
 import Foundation
 import System
-import DebuggerUtils
+@_implementationOnly import DebuggerUtils
 
 let CS_OPS_STATUS = 0
 let CS_DEBUGGED = 0x10000000
