@@ -30,6 +30,7 @@ let manager: Target = prebuilt
     )
 let sourceTargets: [Target] = [
     manager,
+    .target(name: "PVJITLinks"),
     .target(name: "DebuggerUtils", publicHeadersPath: "./"),
     .target(name: "FastmemUtil"),
     .target(
@@ -40,6 +41,7 @@ let sourceTargets: [Target] = [
         linkerSettings: [.linkedFramework("UIKit", .when(platforms: [.iOS, .tvOS]))]
     )
 ] + (buildingRelease ? [] : [
+    .testTarget(name: "PVJITLinksTests", dependencies: ["PVJITLinks"]),
     .testTarget(name: "PVJITTests", dependencies: ["PVJIT", "JITManager"])
 ])
 
@@ -50,6 +52,7 @@ let package = Package(
     name: "PVJIT",
     platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14), .macCatalyst(.v17)],
     products: [
+        .library(name: "PVJITLinks", type: buildingRelease ? .dynamic : nil, targets: ["PVJITLinks"]),
         .library(name: "JITManager", type: buildingRelease && !prebuilt ? .dynamic : nil, targets: managerTargets),
         .library(name: "PVJIT", type: buildingRelease ? .dynamic : nil, targets: uiTargets)
     ] + (buildingRelease ? [] : [

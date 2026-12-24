@@ -15,4 +15,4 @@ jobs:
   check:
     uses: Provenance-Emu/.github/.github/workflows/check-xcframework.yml@c885870600d8124683535a4ff7b30714eb97be0c
     with:
-      modules: JITManager PVJIT
+      modules: JITManager PVJIT PVJITLinks
