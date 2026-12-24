@@ -3,7 +3,7 @@ import Foundation
 import PackageDescription
 
 // The release workflow stamps this declaration on the tagged commit.
-let binaryRelease: (version: String, checksums: [String: String])? = nil
+let binaryRelease: (version: String, checksums: [String: String])? = ("1.0.0", ["JITManager": "cd64e5d7224663c298fc70c9714559b469b99ab58f93dd8bfd938e698b2d9946", "PVJIT": "b4ce661719fd106b00f7a2549d31407548fe0358409daa0f0e0aeef7bff80a9f"])
 let environment = ProcessInfo.processInfo.environment
 let buildFromSource = binaryRelease == nil || environment["PV_BUILD_FROM_SOURCE"] != nil
 let buildingRelease = environment["PV_XCFRAMEWORK_BUILD"] != nil
