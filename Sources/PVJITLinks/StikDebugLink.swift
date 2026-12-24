@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Foundation
-import Foundation
 
 /// Builds links for the current app. The host controls availability and presentation.
 public enum StikDebugLink {
