@@ -52,6 +52,7 @@ let package = Package(
     name: "PVJIT",
     platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14), .macCatalyst(.v17)],
     products: [
+        .library(name: "PVLiveContainer", targets: ["PVLiveContainer"]),
         .library(name: "PVJITLinks", type: buildingRelease ? .dynamic : nil, targets: ["PVJITLinks"]),
         .library(name: "JITManager", type: buildingRelease && !prebuilt ? .dynamic : nil, targets: managerTargets),
         .library(name: "PVJIT", type: buildingRelease ? .dynamic : nil, targets: uiTargets)
@@ -64,8 +65,11 @@ let package = Package(
     ] + (buildFromSource && !prebuilt ? [
         .package(url: "https://github.com/SideStore/SideKit.git", exact: "0.1.0")
     ] : []),
-    targets: buildFromSource ? sourceTargets : binaryTargets + [
+    // This small UI adapter stays source-only even in a binary release.
+    targets: [.target(name: "PVLiveContainer")] + (buildingRelease ? [] : [
+        .testTarget(name: "PVLiveContainerTests", dependencies: ["PVLiveContainer"])
+    ]) + (buildFromSource ? sourceTargets : binaryTargets + [
         .target(name: "PVJITBinaryDependencies", dependencies: [logging])
-    ],
+    ]),
     swiftLanguageModes: [.v5]
 )
